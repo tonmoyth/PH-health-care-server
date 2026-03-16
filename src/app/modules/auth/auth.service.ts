@@ -55,6 +55,8 @@ const userRegister = async (payload: IregisterTypes) => {
       name: data.user.name,
       role: data.user.role,
       email: data.user.email,
+      needPasswordChange: data.user.needPasswordChange,
+      emailVerified: data.user.emailVerified,
       deletedAt: data.user.deletedAt,
       isDeleted: data.user.isDeleted,
       status: data.user.status,
@@ -103,7 +105,8 @@ const userLogin = async (payload: IloginTypes) => {
     email: data.user.email,
     name: data.user.name,
     role: data.user.role,
-
+    needPasswordChange: data.user.needPasswordChange,
+    emailVerified: data.user.emailVerified,
     deletedAt: data.user.deletedAt,
     isDeleted: data.user.isDeleted,
     status: data.user.status,

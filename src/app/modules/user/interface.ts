@@ -32,7 +32,7 @@ model Doctor {
 
 */
 
-import { Gender } from "../../../generated/prisma/enums";
+import { Gender } from "../../../generated/prisma";
 
 export interface ICreateDoctorPayload {
   password: string;

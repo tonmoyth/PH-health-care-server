@@ -10,7 +10,8 @@ import { envVers } from "../../config/env";
 const chackAuth = (...roles: Role[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const session = cookieUtil.getCookie(req, "better-auth.session-token");
+      const session = cookieUtil.getCookie(req, "better-auth.session_token");
+      console.log(session);
 
       if (!session) {
         throw new AppError(
@@ -65,7 +66,7 @@ const chackAuth = (...roles: Role[]) => {
       }
 
       // verify access token
-      const accessToken = cookieUtil.getCookie(req, "access-token");
+      const accessToken = cookieUtil.getCookie(req, "accessToken");
 
       if (!accessToken) {
         throw new AppError(

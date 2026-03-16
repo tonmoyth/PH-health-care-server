@@ -39,7 +39,6 @@ const getDoctors = async (query: IQueryParams) => {
     .fields()
     .execute();
 
-  console.log(result);
   return result;
 };
 

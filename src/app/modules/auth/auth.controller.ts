@@ -12,7 +12,9 @@ import { auth } from "../../lib/auth";
 const userRegister = catchAsyc(async (req: Request, res: Response) => {
   const payload = req.body;
   const result = await authServices.userRegister(payload);
+  console.log(result);
   const { accesToken, refreshToken, token, ...rest } = result;
+  console.log(token);
 
   tokenUtils.setTokenCookie(res, accesToken);
   tokenUtils.setRefreshTokenCookie(res, refreshToken);
@@ -51,6 +53,7 @@ const userLogin = catchAsyc(async (req: Request, res: Response) => {
 const getMe = catchAsyc(async (req: Request, res: Response) => {
   const userId = req.user?.id!;
   const result = await authServices.getMe(userId);
+
   sendResponse(res, {
     seccess: true,
     httpStatusCode: 200,
